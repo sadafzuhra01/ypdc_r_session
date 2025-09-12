@@ -1,0 +1,51 @@
+---
+title: "YPDC SSession"
+author: "Sadaf Zuhra"
+date: "2024-08-20"
+output:
+  html_document:
+    highlight: espresso
+    theme: cosmo
+  pdf_document: default
+---
+## importing iris data set
+The Iris dataset is a well-known dataset in the field of machine learning and statistics, commonly used for demonstrating classification algorithms. It is included with R and other software packages and serves as a classic example in data science.
+
+```{r}
+head(iris)
+```
+```{r}
+tail(iris)
+```
+```{r}
+# Load the ggplot2 package
+library(ggplot2)
+# Create a scatter plot of Petal.Length vs Petal.Width, colored by Species
+p1<-ggplot(data = iris, aes(x = Petal.Length, y = Petal.Width, color = Species))+ 
+  geom_point(size = 5, alpha = 0.5) +  # Add points with custom size and transparency
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed") +  # Add linear model lines
+  labs(
+    title = "Scatter Plot of Iris Petal Dimensions",
+    x = "Petal Length (cm)",
+    y = "Petal Width (cm)"
+  ) +
+  theme_dark() +  # Use a minimal theme for a clean look
+  theme(plot.title = element_text(hjust = 0.5, face = "bold"))
+      # Center and bold the title
+```
+
+```{r}
+library(ggplot2)
+library(plotly)
+ggplotly(p1)
+```
+
+
+
+
+
+
+
+
+
+

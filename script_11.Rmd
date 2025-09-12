@@ -1,0 +1,133 @@
+---
+title: "ANOVA and Post-hoc tests in ststistics using R"
+author: "Sadaf Zuhra"
+date: "2024-08-24"
+output:
+  pdf_document: 
+    highlight: zenburn
+  html_document: 
+    highlight: zenburn
+    theme: journal
+---
+
+# analysis of variance in statistics (ANOVA)
+Analysis of Variance (ANOVA) is a statistical method used to determine if there are any statistically significant differences between the means of three or more independent (unrelated) groups. It helps in assessing whether the variability in the dependent variable can be explained by the independent variable(s) or if it is due to random chance.
+```{r}
+library(palmerpenguins)
+df <- palmerpenguins::penguins
+head(df)
+tail(df)
+```
+
+
+```{r}
+unique(df$species)
+unique(df$island)
+unique(df$sex)
+unique(df$year)
+```
+
+```{r}
+summary(df)
+```
+- **to proceed with ANOVA w need to meet assumption**
+1. data should have normal distribution.
+2. data should be homogenous in composition.
+
+## to check the normality of data
+```{r}
+library(tidyverse)
+shapiro.test(df$flipper_length_mm)
+qqnorm(df$flipper_length_mm)
+df %>% 
+  select(. , flipper_length_mm) %>%
+group_by(df$species) %>%
+summarise(avg = mean(flipper_length_mm))
+```
+- according to the above result obtaind from flipper_length data e can say that data is not following noraml distribution because there are NAvalues in flipper_length data
+
+
+
+```{r}
+library(tidyverse)
+df %>% 
+  select(. , flipper_length_mm) %>%
+    drop_na() %>%
+summarise(shapiro_pvalue = shapiro.test(flipper_length_mm)$p.value)
+
+```
+
+```{r}
+library(tidyverse)
+df %>% 
+  select(. , flipper_length_mm) %>%
+  group_by(df$species) %>%
+ drop_na() %>%
+summarise(shapiro_pvalue = shapiro.test(flipper_length_mm)$p.value)
+
+```
+
+
+## composition of data
+
+### first using leven's test for composition assesment
+```{r}
+library(tidyverse)
+library(car)
+leveneTest(df$flipper_length_mm ~ df$species , data = df)
+```
+
+- based on the result of "Leven's test" we can say that flipper_length data is homogeneous.
+
+### using dot_plot to check the composition of data
+```{r}
+library(lattice)
+dotplot(df$flipper_length_mm ~ df$species , data = df)
+
+```
+
+### boxplot can also be used to check the composition of data
+
+```{r}
+library(ggplot2)
+ggplot(df , mapping = aes(x= species , y= flipper_length_mm , fill = species))+geom_boxplot() + theme_classic()
+```
+## expolatory data analysis (EDA)
+```{r}
+library(tidyverse)
+df %>%
+  select(. , flipper_length_mm) %>%
+group_by(df$species) %>%
+    drop_na() %>%
+summarise(avg = mean(flipper_length_mm), sd = sd(df$flipper_length_mm)) 
+
+```
+
+## appling one way ANOVA on flipper_length_mm on the basis of species
+
+### method # 1
+```{r}
+library(stats)
+oneway.test(df$flipper_length_mm ~ df$species, data = df, var.equal = TRUE)
+```
+
+- on the basis of above result we can say that flipper_length show significant from each other.
+### method #2
+```{r}
+res_aov <- aov(df$flipper_length_mm ~ df$species, data = df)
+summary(res_aov)
+```
+
+# Post-hoc Test in statistic (tukey-HSD, Bornferoni, Dunnet etc)
+
+```{r}
+library(multcomp)
+library(stats)
+res_aov <- aov(df$flipper_length_mm ~ df$species, data = df)
+post_test <- TukeyHSD(res_aov)
+summary(post_test)
+plot(post_test)
+```
+
+
+

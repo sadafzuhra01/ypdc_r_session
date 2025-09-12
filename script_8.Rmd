@@ -1,0 +1,66 @@
+---
+title: "automatic plotting under YPDC peer mentorship"
+author: "Sadaf Zuhra"
+date: "2024-08-21"
+output: html_document
+---
+# activating repositeries
+```{r c1}
+library(readxl)
+library(tidyverse)
+library(ggplot2)
+library(hrbrthemes)
+library(esquisse)
+data("midwest")
+esquisser()
+```
+```{r}
+library(ggplot2)
+ggplot(midwest) +
+  aes(x = percadultpoverty) +
+  geom_histogram(bins = 30L, fill = "#112446") +
+  theme_minimal()
+
+```
+```{r}
+library(ggplot2)
+
+ggplot(midwest) +
+  aes(x = percelderlypoverty, y = percadultpoverty) +
+  geom_point(colour = "#1B3D79") +
+  labs(
+    x = "PDCP",
+    y = "PDP",
+    title = "YPDC's",
+    subtitle = "under mentorship "
+  ) +
+ ggthemes::theme_foundation()
+
+
+
+```
+```{r}
+library(plotly)
+ggplotly(p1)
+```
+
+```{r}
+library(esquisse)
+```
+
+
+```{r}
+library(ggplot2)
+
+ggplot(midwest) +
+  aes(
+    x = percadultpoverty,
+    y = percchildbelowpovert,
+    colour = category
+  ) +
+  geom_point() +
+  scale_color_hue(direction = 1) +
+  theme_minimal()
+
+```
+

@@ -1,0 +1,98 @@
+---
+title: "statistic using R"
+author: "Sadaf Zuhra"
+date: "2024-08-23"
+output:
+  pdf_document: 
+    highlight: zenburn
+  html_document: 
+    highlight: zenburn
+    theme: journal
+---
+# T-test in statistic
+## One sample t-test & two sample t-test
+### To check normal distribution
+to check the normal distribution ,we can use shapiro-wilk test and kolmogorov-simnov test
+,or we can draw a histogram and qqnorm plot.
+```{r}
+df <-iris
+shapiro.test(df$Sepal.Width)
+```
+so based upon above result we can say sepal.width in iris is normal.
+```{r}
+qqnorm(df$Sepal.Width)
+```
+
+```{r}
+hist(df$Sepal.Width)
+```
+
+### To check the composition of data we can perform leven's test
+we can perform leven's test to check the composition of variable
+```{r}
+library(car)
+leveneTest(df$Sepal.Width ~ df$Species, data = df)
+```
+## One sample T-test on sepal width data
+```{r}
+t.test(df$Sepal.Width, nu=5)
+```
+
+## two sample T-test
+There are two types of two sample T-test
+
+* paired two sample t-test
+* unpaired two sample t-test
+
+| Column 1 | Column 2 | Column 3 |
+|----------|----------|----------|
+| Row 1 Col 1 | Row 1 Col 2 | Row 1 Col 3 |
+| Row 2 Col 1 | Row 2 Col 2 | Row 2 Col 3 |
+| Row 3 Col 1 | Row 3 Col 2 | Row 3 Col 3 |
+
+> this is a blockcode
+
+1. one sample T-test
+2. two sample T-test
+
+- *paired T-test*
+- *unpaired T-test*
+
+### unpaird T-test
+```{r}
+library(tidyverse)
+
+t.test(df$Sepal.Width ~ df$Species=="setosa"| df$Species=="versicolor")
+```
+
+```{r}
+library(tidyverse)
+
+t.test(df$Sepal.Width ~ df$Species=="setosa"| df$Species=="virginca")
+```
+
+```{r}
+library(tidyverse)
+
+t.test(df$Sepal.Width ~ df$Species=="versicolor"| df$Species=="virginca")
+
+```
+### paired T-test
+```{r}
+pre_treatment <- c(rnorm(2000, mean = 140, sd=10))
+tibble(pre_treatment)
+post_treatment <- c(rnorm(2000, mean = 140, sd=10))
+tibble(post_treatment)
+t.test(pre_treatment , post_treatment , paired=TRUE)
+
+```
+
+
+
+
+
+
+
+
+
+
